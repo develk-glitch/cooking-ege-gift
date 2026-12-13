@@ -1,4 +1,19 @@
 const DEV_PIN = "1234";
+const ACCESS_CODE = "15092022"; // <-- ВПИШИТЕ СЮДА ВАШ СЕКРЕТНЫЙ КОД
+
+if (localStorage.getItem('ege_unlocked') === '1') {
+    document.getElementById('lock-screen').style.display = 'none';
+}
+
+function checkAccess() {
+    const val = document.getElementById('access-input').value.trim().toLowerCase();
+    if (val === ACCESS_CODE.toLowerCase()) {
+        localStorage.setItem('ege_unlocked', '1');
+        document.getElementById('lock-screen').style.display = 'none';
+    } else {
+        alert("❌ Неверный код! Доступ на кухню закрыт.");
+    }
+}
 
 if (window.Telegram && window.Telegram.WebApp) window.Telegram.WebApp.expand();
 
