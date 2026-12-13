@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кулинарный ЕГЭ</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://telegram.org"></script>
+</head>
+<body>
+
+<div id="welcome-modal" class="welcome-modal">
+    <div class="welcome-card">
+        <div style="font-size:40px; text-align:center;">👨‍🍳🎁</div>
+        <h3 style="text-align:center; margin:8px 0;">Добро пожаловать на кухню ЕГЭ!</h3>
+        <p style="font-size:14px; line-height:1.45;">
+            Это твой личный кулинарный тренажер по <b>английскому</b>, <b>обществознанию</b> и <b>русскому</b>:<br><br>
+            📅 <b>3 задания в день</b> — чтобы готовиться легко и без перегруза.<br>
+            🔥 <b>Ударный режим</b> — заходи каждый день и копи серию.<br>
+            ❤️ <b>Избранное</b> — сохраняй важные правила для повторения.<br>
+            🛒 <b>Магазин</b> — трать звёзды на заморозку стрика, доп. задания и темы!
+        </p>
+        <button onclick="closeWelcome()">Погнали готовить! 🚀</button>
+    </div>
+</div>
+
+<div id="stats-modal" class="welcome-modal">
+    <div class="welcome-card" style="width:100%;">
+        <h3 style="text-align:center; margin:0 0 6px;">🔥 История ударного режима</h3>
+        <p style="font-size:12px; color:var(--hint); text-align:center; margin:0;">Время, когда ты закрывал(а) дневную норму:</p>
+        <div id="chart-box" class="chart-wrap"></div>
+        <div id="ege-dates" style="margin: 12px 0; font-size: 13px; line-height: 1.5; background: rgba(128,128,128,0.08); padding: 10px 12px; border-radius: 12px;"></div>
+        <button onclick="document.getElementById('stats-modal').style.display='none'">Закрыть</button>
+    </div>
+</div>
+
+<div class="header">
+    <h2 style="margin:0; font-size:20px;">👨‍🍳 ЕГЭ & Кухня</h2>
+    <div class="badges">
+        <div class="badge streak" onclick="openStats()" style="cursor:pointer;">🔥 <span id="streak-cnt">0</span> дн.</div>
+        <div class="badge">⭐ <span id="stars-cnt">0</span></div>
+    </div>
+</div>
+
+<div class="chef-box">
+    <div class="chef-ava" id="chef-ava" onclick="tapChef()" style="cursor:pointer; user-select:none;">👨‍🍳</div>
+    <div>
+        <div class="chef-name">Шеф Кирик (Ассистент ЕГЭ)</div>
+        <p class="chef-msg" id="chef-msg">Welcome! Надень фартук — сегодня готовим идеальные баллы!</p>
+    </div>
+</div>
+
+<div id="dev-panel" class="card" style="display:none; border: 2px dashed #ff7043;">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+        <b>🛠️ Режим разработчика</b>
+        <span onclick="document.getElementById('dev-panel').style.display='none'" style="cursor:pointer; font-size:18px;">✖</span>
+    </div>
+    <p style="font-size:12px; color:var(--hint); margin:6px 0;">Текущий виртуальный день: <span id="dev-date"></span></p>
+    <button onclick="devNextDay()" style="background:#5c6bc0;">⏩ Перескочить на +1 день</button>
+    <button onclick="devAddStar()" style="background:#ffa726;">⭐ Добавить +1 звезду</button>
+    <button onclick="devReset()" style="background:#ef5350;">🗑️ Сбросить весь прогресс</button>
+</div>
+
+<div id="sec-today" class="sec active">
+    <div class="card" style="padding:12px 16px;">
+        <div style="display:flex; justify-content:space-between; font-size:14px;">
+            <b>Цель на сегодня:</b><span><span id="done-cnt">0</span> / <span id="lim-cnt">3</span></span>
+        </div>
+        <div class="p-bar"><div id="p-fill" class="p-fill" style="width:0%"></div></div>
+    </div>
+    <div id="today-box"></div>
+</div>
+
+<div id="sec-fav" class="sec">
+    <div id="fav-box"></div>
+</div>
+
+<div id="sec-gift" class="sec">
+    <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3 style="margin:0;">🛒 Магазин Шефа Кирика</h3>
+            <span style="font-size:13px; background:rgba(79,195,247,0.2); padding:4px 8px; border-radius:8px;">❄️ Запас: <b id="freeze-cnt">0</b></span>
+        </div>
+        <div id="shop-box"></div>
+    </div>
+</div>
+
+<div id="sec-style" class="sec">
+    <div class="card">
+        <h3 style="margin-top:0;">🎨 Оформление кухни</h3>
+        <p style="font-size:14px; color:var(--hint);">Выбери цветовую тему:</p>
+        <div class="style-grid">
+            <button class="style-btn" onclick="setTheme('')">📱 Как в Telegram</button>
+            <button class="style-btn" onclick="setTheme('theme-warm')">🥐 Уютная кухня</button>
+            <button class="style-btn" onclick="setTheme('theme-dark')">🌙 Ночной перекус</button>
+            <button class="style-btn" onclick="setTheme('theme-mint')">🌿 Мятный десерт</button>
+            <button class="style-btn" onclick="setTheme('theme-winter')">❄️ Зимняя кухня</button>
+            <button id="btn-gold" class="style-btn" onclick="setTheme('theme-gold')" style="display:none; border:1px solid #d4af37; color:#d4af37;">👑 Золотой Мишлен</button>
+        </div>
+        <p style="font-size:14px; color:var(--hint);">Выбери шрифт:</p>
+        <div class="style-grid" style="margin-bottom:0;">
+            <button class="style-btn" onclick="setFont('')">Обычный</button>
+            <button class="style-btn" onclick="setFont('font-serif')" style="font-family:Georgia,serif;">Книжный</button>
+            <button class="style-btn" onclick="setFont('font-mono')" style="font-family:monospace;">Машинка</button>
+        </div>
+    </div>
+</div>
+
+<div class="ai-footer">
+    Задания, объяснения и реплики Шефа Кирика сгенерированы с помощью ИИ в учебных целях.
+</div>
+
+<div class="tabs">
+    <div class="tab active" onclick="go('today', this)">📅 Сегодня</div>
+    <div class="tab" onclick="go('fav', this)">❤️ Избранное</div>
+    <div class="tab" onclick="go('gift', this)">🛒 Магазин</div>
+    <div class="tab" onclick="go('style', this)">🎨 Тема</div>
+</div>
+
+<script src="tasks.js"></script>
+<script src="app.js"></script>
+<script src="shop.js"></script>
+</body>
+</html>
+
