@@ -8,6 +8,16 @@
     <script src="https://telegram.org"></script>
 </head>
 <body>
+<!-- ЭКРАН ЗАЩИТЫ ПАРОЛЕМ -->
+<div id="lock-screen" class="welcome-modal" style="display:flex; z-index:300; background:var(--bg);">
+    <div class="welcome-card" style="text-align:center; width:100%;">
+        <div style="font-size:44px; margin-bottom:8px;">🔒👨‍🍳</div>
+        <h3 style="margin:0 0 8px;">Частная кухня Шефа Кирика</h3>
+        <p style="font-size:14px; color:var(--hint); margin-bottom:14px;">Вход только для своих! Введи секретный код доступа:</p>
+        <input id="access-input" type="password" placeholder="Секретный код..." style="text-align:center;">
+        <button onclick="checkAccess()">Открыть кухню 🔑</button>
+    </div>
+</div>
 
 <div id="welcome-modal" class="welcome-modal">
     <div class="welcome-card">
