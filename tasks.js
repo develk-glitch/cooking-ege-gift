@@ -184,7 +184,7 @@ const TASKS_DB = [
 { id: 179, type: 'eng', tag: "🇬🇧 Английский", q: "Avocados are famous for their ____ (NUTRITION) value and healthy fats.", a: "nutritional", h: "Авокадо славится своей пищевой ценностью — образуй прилагательное!", e: "От существительного nutrition образуется прилагательное с суффиксом -al: nutritional (пищевой, питательный)." },
 { id: 180, type: 'eng', tag: "🇬🇧 Английский", q: "It is almost ____ (POSSIBLE) to make real Italian gelato without a special machine.", a: "impossible", h: "Без мороженицы сделать настоящее джелато почти нереально! Добавь отрицательную приставку перед буквой p.", e: "К прилагательному possible добавляется отрицательная приставка im-: impossible (невозможный)." },
 { id: 181, type: 'eng', tag: "🇬🇧 Английский", q: "The ____ (APPEAR) of a dish is just as important as its taste in fine dining.", a: "appearance", h: "В высокой кухне встречают по одежке! Образуй существительное от глагола.", e: "От глагола appear образуется существительное с суффиксом -ance: appearance (внешний вид)." },
-
+];
 // === ПОДАРКИ ЗА ЗВЕЗДЫ ===
 const GIFTS_DB = [
     { req: 3, t: "💌 Открытка №1", txt: "Первый день ударного режима пройден! Горжусь тобой!" },
