@@ -74,6 +74,31 @@ let curFont = localStorage.getItem('ege_font') || '';
 function applyStyle() { document.body.className = [curTheme, curFont].filter(Boolean).join(' '); }
 function setTheme(t) { curTheme = t; localStorage.setItem('ege_theme', t); applyStyle(); }
 function setFont(f) { curFont = f; localStorage.setItem('ege_font', f); applyStyle(); }
+function drawAchievements() {
+    const totalSolved = solvedIds.length;
+    const list = [
+        { icon: "🔥", title: "Неделя на кухне", desc: "Поддерживать ударный режим 7 дней подряд", ok: streak >= 7, prog: `${Math.min(streak, 7)}/7 дн.` },
+        { icon: "📚", title: "Знаток рецептов ЕГЭ", desc: "Решить 15 разных заданий", ok: totalSolved >= 15, prog: `${Math.min(totalSolved, 15)}/15` },
+        { icon: "⭐", title: "Звёздный су-шеф", desc: "Накопить 20 звёзд на балансе", ok: stars >= 20, prog: `${Math.min(stars, 20)}/20 ⭐` },
+        { icon: "👑", title: "Легенда Мишлен", desc: "Открыть золотую тему оформления", ok: hasGold, prog: hasGold ? "Открыто" : "Закрыто" }
+    ];
 
-applyStyle(); updateUI(); drawToday(); drawFavs(); drawShop();
+    const box = document.getElementById('ach-box');
+    if (!box) return;
+    box.innerHTML = list.map(a => `
+        <div class="ach-item ${a.ok ? 'unlocked' : ''}">
+            <div class="ach-icon">${a.ok ? a.icon : '🔒'}</div>
+            <div style="flex:1;">
+                <div style="display:flex; justify-content:space-between; font-weight:bold; font-size:14px;">
+                    <span>${a.title}</span>
+                    <span style="font-size:12px; color:var(--btn);">${a.ok ? '✅ Получено' : a.prog}</span>
+                </div>
+                <p style="margin:3px 0 0; font-size:12px; color:var(--hint);">${a.desc}</p>
+            </div>
+        </div>
+    `).join('');
+}
+
+applyStyle(); updateUI(); drawToday(); drawFavs(); drawShop(); drawAchievements();
+
 
