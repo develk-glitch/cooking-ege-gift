@@ -50,21 +50,39 @@ let favIds = JSON.parse(localStorage.getItem('ege_fav_ids') || '[]');
 let todayIds = JSON.parse(localStorage.getItem('ege_today_ids_' + todayStr) || 'null');
 let todayDone = JSON.parse(localStorage.getItem('ege_today_done_' + todayStr) || '[]');
 
-if (lastDate && lastDate !== todayStr && lastDate !== yestStr) {
-    const diffDays = Math.round((new Date(todayStr).getTime() - new Date(lastDate).getTime()) / 86400000);
-    if (diffDays === 2 && freezes > 0) {
-        freezes--; localStorage.setItem('ege_freezes', freezes);
-        lastDate = yestStr; localStorage.setItem('ege_last_date', lastDate);
-        let hist = JSON.parse(localStorage.getItem('ege_history') || '[]');
-        hist.push({ date: yestStr.slice(5), time: '❄️', mins: 720, frozen: true });
-        if (hist.length > 7) hist = hist.slice(-7);
-        localStorage.setItem('ege_history', JSON.stringify(hist));
-        chefSay("❄️", "Фух! Вчера ты пропустил(а) смену, но сработала Заморозка и спасла ударный режим!");
-    } else {
-        streak = 0; localStorage.setItem('ege_streak', 0);
-        chefSay("😱", "Oh no! Ударный режим остыл! Давай скорее разогреем его новыми заданиями!");
+function toUtcDays(ymd) {
+    const [y, m, d] = ymd.split('-').map(Number);
+    return Math.floor(Date.UTC(y, m - 1, d) / 86400000);
+}
+
+if (lastDate && lastDate !== todayStr) {
+    const diffDays = toUtcDays(todayStr) - toUtcDays(lastDate);
+    const missedDays = diffDays - 1; // Сколько полных дней пропущено
+
+    if (missedDays > 0) {
+        if (freezes >= missedDays) {
+            freezes -= missedDays;
+            localStorage.setItem('ege_freezes', freezes);
+            let hist = JSON.parse(localStorage.getItem('ege_history') || '[]');
+            for (let m = missedDays; m >= 1; m--) {
+                const missedStr = getSimDate(-m);
+                hist.push({ date: missedStr.slice(5), time: '❄️', mins: 720, frozen: true });
+            }
+            if (hist.length > 7) hist = hist.slice(-7);
+            localStorage.setItem('ege_history', JSON.stringify(hist));
+            lastDate = yestStr;
+            localStorage.setItem('ege_last_date', lastDate);
+            chefSay("❄️", `Заморозка спасла твой ударный режим (списано ❄️: ${missedDays})!`);
+        } else {
+            streak = 0;
+            lastDate = '';
+            localStorage.setItem('ege_streak', 0);
+            localStorage.setItem('ege_last_date', '');
+            chefSay("😱", "Oh no! День пропущен без заморозки — ударный режим сгорел до 0!");
+        }
     }
 }
+
 
 function getFreshTasks(count, excludeIds = []) {
     let pool = TASKS_DB.filter(t => !solvedIds.includes(t.id) && !excludeIds.includes(t.id));
