@@ -134,7 +134,7 @@ function markDone(id) {
             localStorage.setItem('ege_history', JSON.stringify(hist));
             chefSay("🔥", "Смена окончена! Ударный режим продлен — загляни в Магазин!");
         }
-        updateUI(); drawShop();
+               updateUI(); drawShop(); drawAchievements();
     }
 }
 
