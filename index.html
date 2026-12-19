@@ -23,16 +23,16 @@
     <div class="welcome-card">
         <div style="font-size:40px; text-align:center;">👨‍🍳🎁</div>
         <h3 style="text-align:center; margin:8px 0;">Добро пожаловать на кухню ЕГЭ!</h3>
-        <p style="font-size:14px; line-height:1.45;">
-            Это твой личный кулинарный тренажер по <b>английскому</b>, <b>обществознанию</b> и <b>русскому</b>:<br><br>
-            📅 <b>3 задания в день</b> — чтобы готовиться легко и без перегруза.<br>
-            🔥 <b>Ударный режим</b> — заходи каждый день и копи серию.<br>
-            ❤️ <b>Избранное</b> — сохраняй важные правила для повторения.<br>
-            🛒 <b>Магазин</b> — трать звёзды на заморозку стрика, доп. задания и темы!
+        <p style="font-size:13px; line-height:1.4; margin-bottom:10px;">
+            Это твой личный кулинарный тренажер по <b>английскому</b>, <b>обществознанию</b> и <b>русскому</b>. Познакомимся поближе, чтобы Шеф Кирик знал, кого кормить знаниями:
         </p>
-        <button onclick="closeWelcome()">Погнали готовить! 🚀</button>
+        <input id="reg-name" type="text" placeholder="Твоё имя..." style="margin-bottom:8px;">
+        <label style="font-size:12px; color:var(--hint); display:block; margin-bottom:4px;">Дата рождения (для сюрприза 🎂):</label>
+        <input id="reg-bday" type="date" style="margin-top:0; margin-bottom:12px;">
+        <button onclick="saveWelcome()">Погнали готовить! 🚀</button>
     </div>
 </div>
+
 
 <div id="stats-modal" class="welcome-modal">
     <div class="welcome-card" style="width:100%;">
