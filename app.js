@@ -36,8 +36,29 @@ function fireConfetti() {
 }
 
 
-if (!localStorage.getItem('ege_welcomed')) document.getElementById('welcome-modal').style.display = 'flex';
-function closeWelcome() { localStorage.setItem('ege_welcomed', '1'); document.getElementById('welcome-modal').style.display = 'none'; }
+let userName = localStorage.getItem('ege_user_name') || '';
+let userBday = localStorage.getItem('ege_user_bday') || '';
+
+if (!localStorage.getItem('ege_welcomed')) {
+    document.getElementById('welcome-modal').style.display = 'flex';
+}
+
+function saveWelcome() {
+    const nameInput = document.getElementById('reg-name').value.trim();
+    const bdayInput = document.getElementById('reg-bday').value;
+    if (nameInput) {
+        userName = nameInput;
+        localStorage.setItem('ege_user_name', userName);
+    }
+    if (bdayInput) {
+        userBday = bdayInput;
+        localStorage.setItem('ege_user_bday', userBday);
+    }
+    localStorage.setItem('ege_welcomed', '1');
+    document.getElementById('welcome-modal').style.display = 'none';
+    checkBirthday();
+}
+
 
 function chefSay(emoji, text) {
     document.getElementById('chef-ava').innerText = emoji;
@@ -236,6 +257,25 @@ function openStats() {
 
     document.getElementById('ege-dates').innerHTML = `<div style="text-align:center;">${statusText}</div>`;
     document.getElementById('stats-modal').style.display = 'flex';
+}
+function checkBirthday() {
+    if (userName) {
+        chefSay("👨‍🍳", `Welcome, ${userName}! Надень фартук — сегодня готовим идеальные баллы!`);
+    }
+    if (userBday && userBday.slice(5) === todayStr.slice(5)) {
+        document.body.className = 'theme-bday ' + (curFont || '');
+        const greetName = userName ? `, ${userName}` : '';
+        chefSay("🥳", `Happy Birthday${greetName}! Весь ресторан поздравляет тебя! Держи +5 праздничных звёзд ⭐!`);
+        
+        const bdayKey = 'ege_bday_gift_' + todayStr.slice(0, 4);
+        if (!localStorage.getItem(bdayKey)) {
+            stars += 5;
+            localStorage.setItem('ege_stars', stars);
+            localStorage.setItem(bdayKey, '1');
+            updateUI();
+            if (typeof fireConfetti === 'function') fireConfetti();
+        }
+    }
 }
 
 
