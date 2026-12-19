@@ -158,6 +158,10 @@ function getFreshTasks(count, excludeIds = []) {
 
     return picked;
 }
+if (!todayIds || todayIds.length === 0) {
+    todayIds = getFreshTasks(DAILY_LIMIT);
+    localStorage.setItem('ege_today_ids_' + todayStr, JSON.stringify(todayIds));
+}
 
 function updateUI() {
     document.getElementById('stars-cnt').innerText = stars;
