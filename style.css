@@ -134,4 +134,18 @@ body.theme-gold button:not(.opt):not(.style-btn) { color: #1a0f0a !important; }
 .shop-top { display: flex; justify-content: space-between; align-items: center; font-weight: bold; }
 .shop-desc { font-size: 13px; color: var(--hint); margin: 0; line-height: 1.35; }
 body.theme-gold .shop-item { background: rgba(212, 175, 55, 0.08); border: 1px solid rgba(212, 175, 55, 0.3) !important; }
+/* === САЛЮТ И КОНФЕТТИ === */
+.confetti {
+    position: fixed;
+    top: -30px;
+    font-size: 24px;
+    pointer-events: none;
+    z-index: 999;
+    animation: confettiFall 2.4s ease-out forwards;
+}
+
+@keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+    100% { transform: translateY(105vh) rotate(540deg) scale(0.7); opacity: 0; }
+}
 
