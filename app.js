@@ -125,15 +125,38 @@ if (lastDate && lastDate !== todayStr) {
 
 
 function getFreshTasks(count, excludeIds = []) {
-    let pool = TASKS_DB.filter(t => !solvedIds.includes(t.id) && !excludeIds.includes(t.id));
-    if (pool.length < count) { solvedIds = []; localStorage.setItem('ege_solved_ids', '[]'); pool = TASKS_DB.filter(t => !excludeIds.includes(t.id)); }
-    pool.sort(() => Math.random() - 0.5);
-    return pool.slice(0, count).map(t => t.id);
-}
+    const categories = ['Английский', 'Общество', 'Русский'];
+    let picked = [];
+    const shuffledCats = [...categories].sort(() => Math.random() - 0.5);
 
-if (!todayIds || todayIds.length === 0) {
-    todayIds = getFreshTasks(DAILY_LIMIT);
-    localStorage.setItem('ege_today_ids_' + todayStr, JSON.stringify(todayIds));
+    for (let i = 0; i < count; i++) {
+        const cat = shuffledCats[i % shuffledCats.length];
+        let catPool = TASKS_DB.filter(t => 
+            t.tag.includes(cat) && 
+            !solvedIds.includes(t.id) && 
+            !excludeIds.includes(t.id) && 
+            !picked.includes(t.id)
+        );
+
+        // Если по этому предмету вопросы закончились — начинаем новый круг только для него
+        if (catPool.length === 0) {
+            const catAllIds = TASKS_DB.filter(t => t.tag.includes(cat)).map(t => t.id);
+            solvedIds = solvedIds.filter(id => !catAllIds.includes(id));
+            localStorage.setItem('ege_solved_ids', JSON.stringify(solvedIds));
+            catPool = TASKS_DB.filter(t => 
+                t.tag.includes(cat) && 
+                !excludeIds.includes(t.id) && 
+                !picked.includes(t.id)
+            );
+        }
+
+        if (catPool.length > 0) {
+            const randomTask = catPool[Math.floor(Math.random() * catPool.length)];
+            picked.push(randomTask.id);
+        }
+    }
+
+    return picked;
 }
 
 function updateUI() {
