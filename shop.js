@@ -99,6 +99,7 @@ function drawAchievements() {
     `).join('');
 }
 
-applyStyle(); updateUI(); drawToday(); drawFavs(); drawShop(); drawAchievements();
+applyStyle(); checkBirthday(); updateUI(); drawToday(); drawFavs(); drawShop(); drawAchievements();
+
 
 
