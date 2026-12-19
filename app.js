@@ -16,6 +16,25 @@ function checkAccess() {
 }
 
 if (window.Telegram && window.Telegram.WebApp) window.Telegram.WebApp.expand();
+function vibro(type) {
+    if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback) {
+        window.Telegram.WebApp.HapticFeedback.notificationOccurred(type); // 'success' или 'error'
+    }
+}
+
+function fireConfetti() {
+    const emojis = ['🎉', '⭐', '🔥', '👨‍🍳', '✨', '🏆'];
+    for (let i = 0; i < 28; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti';
+        el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = Math.random() * 95 + 'vw';
+        el.style.animationDelay = (Math.random() * 0.6) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3000);
+    }
+}
+
 
 if (!localStorage.getItem('ege_welcomed')) document.getElementById('welcome-modal').style.display = 'flex';
 function closeWelcome() { localStorage.setItem('ege_welcomed', '1'); document.getElementById('welcome-modal').style.display = 'none'; }
@@ -133,6 +152,7 @@ function markDone(id) {
             if (hist.length > 7) hist = hist.slice(-7);
             localStorage.setItem('ege_history', JSON.stringify(hist));
             chefSay("🔥", "Смена окончена! Ударный режим продлен — загляни в Магазин!");
+            fireConfetti();
         }
                updateUI(); drawShop(); drawAchievements();
     }
@@ -162,17 +182,30 @@ function chkEng(id, prefix) {
     const item = TASKS_DB.find(t => t.id === id);
     if (document.getElementById(`${prefix}-in-${id}`).value.trim().toLowerCase() === item.a.toLowerCase()) {
         document.getElementById(`${prefix}-ex-${id}`).style.display = 'block';
-        if (prefix === 'tod') markDone(id); else chefSay("🤩", "Отличное повторение! Всё верно!");
-    } else { chefSay("😤", "It's RAW! Подсказка от Шефа Кирика: " + item.h); }
+        vibro('success');
+        if (prefix === 'tod') markDone(id);
+        else chefSay("🤩", "Отличное повторение! Всё верно!");
+    } else {
+        vibro('error');
+        chefSay("😤", "It's RAW! Подсказка от Шефа Кирика: " + item.h);
+    }
 }
 
 function chkSoc(id, oi, btn, prefix) {
     const item = TASKS_DB.find(t => t.id === id);
     if (oi === item.c) {
-        btn.classList.add('correct'); document.getElementById(`${prefix}-ex-${id}`).style.display = 'block';
-        if (prefix === 'tod') markDone(id); else chefSay("🤩", "Супер! Правило усвоено на 100%!");
-    } else { btn.classList.add('wrong'); chefSay("🤨", item.h ? "Осторожно, подгорает! " + item.h : "Не тот ингредиент! Подумай еще раз."); }
+        btn.classList.add('correct');
+        vibro('success');
+        document.getElementById(`${prefix}-ex-${id}`).style.display = 'block';
+        if (prefix === 'tod') markDone(id);
+        else chefSay("🤩", "Супер! Правило усвоено на 100%!");
+    } else {
+        btn.classList.add('wrong');
+        vibro('error');
+        chefSay("🤨", item.h ? "Осторожно, подгорает! " + item.h : "Не тот ингредиент! Подумай еще раз.");
+    }
 }
+
 
 function go(id, el) {
     document.querySelectorAll('.sec').forEach(s => s.classList.remove('active'));
