@@ -148,4 +148,17 @@ body.theme-gold .shop-item { background: rgba(212, 175, 55, 0.08); border: 1px s
     0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
     100% { transform: translateY(105vh) rotate(540deg) scale(0.7); opacity: 0; }
 }
+/* === ПРАЗДНИЧНАЯ ТЕМА ДНЯ РОЖДЕНИЯ === */
+body.theme-bday {
+    --bg: #fff0f6;
+    --card: #ffffff;
+    --text: #4a0e2e;
+    --hint: #8c3b65;
+    --btn: #e91e63;
+    --btn-text: #ffffff;
+    background: linear-gradient(135deg, #fff0f6 0%, #ffe3ec 100%) fixed;
+}
+body.theme-bday .card, body.theme-bday .chef-box {
+    border: 1px solid rgba(233, 30, 99, 0.3);
+}
 
