@@ -43,7 +43,17 @@
         <button onclick="document.getElementById('stats-modal').style.display='none'">Закрыть</button>
     </div>
 </div>
-
+<div id="game-modal" class="welcome-modal">
+    <div class="welcome-card" style="width:100%;">
+        <div class="game-stats">
+            <span>⏱ <b id="g-time">45</b>с</span>
+            <span id="g-lives">❤️❤️❤️</span>
+            <span>🏆 <b id="g-score">0</b></span>
+        </div>
+        <div id="g-body"></div>
+        <button class="opt" onclick="closeGame()" style="margin-top:14px; text-align:center;">Выйти из игры</button>
+    </div>
+</div>
 <div class="header">
     <h2 style="margin:0; font-size:20px;">👨‍🍳 ЕГЭ & Кухня</h2>
     <div class="badges">
@@ -137,6 +147,8 @@
 <script src="tasks.js"></script>
 <script src="app.js"></script>
 <script src="shop.js"></script>
+<script src="game.js"></script>
 </body>
 </html>
+
 
