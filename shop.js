@@ -77,25 +77,38 @@ function setFont(f) { curFont = f; localStorage.setItem('ege_font', f); applySty
 function drawAchievements() {
     const totalSolved = solvedIds.length;
     const list = [
-        { icon: "🔥", title: "Неделя на кухне", desc: "Поддерживать ударный режим 7 дней подряд", ok: streak >= 7, prog: `${Math.min(streak, 7)}/7 дн.` },
-        { icon: "📚", title: "Знаток рецептов ЕГЭ", desc: "Решить 15 разных заданий", ok: totalSolved >= 15, prog: `${Math.min(totalSolved, 15)}/15` },
-        { icon: "⭐", title: "Звёздный су-шеф", desc: "Накопить 20 звёзд на балансе", ok: stars >= 20, prog: `${Math.min(stars, 20)}/20 ⭐` },
-        { icon: "👑", title: "Легенда Мишлен", desc: "Открыть золотую тему оформления", ok: hasGold, prog: hasGold ? "Открыто" : "Закрыто" }
+        { icon: "🔥", title: "Неделя на кухне", desc: "Поддерживать ударный режим 7 дней подряд", ok: streak >= 7, prog: `${Math.min(streak, 7)}/7 дн.`, img: "ach1.png" },
+        { icon: "📚", title: "Знаток рецептов ЕГЭ", desc: "Решить 15 разных заданий", ok: totalSolved >= 15, prog: `${Math.min(totalSolved, 15)}/15`, img: "ach2.png" },
+        { icon: "⭐", title: "Звёздный су-шеф", desc: "Накопить 20 звёзд на балансе", ok: stars >= 20, prog: `${Math.min(stars, 20)}/20 ⭐`, img: "ach3.png" },
+        { icon: "👑", title: "Легенда Мишлен", desc: "Открыть золотую тему оформления", ok: hasGold, prog: hasGold ? "Открыто" : "Закрыто", img: "ach4.png" }
     ];
 
     const box = document.getElementById('ach-box');
     if (!box) return;
-    box.innerHTML = list.map(a => `
-        <div class="ach-item ${a.ok ? 'unlocked' : ''}">
+    box.innerHTML = list.map((a, idx) => `
+        <div class="ach-item ${a.ok ? 'unlocked' : ''}" ${a.ok ? `onclick="openAch(${idx})" style="cursor:pointer;"` : ''}>
             <div class="ach-icon">${a.ok ? a.icon : '🔒'}</div>
             <div style="flex:1;">
                 <div style="display:flex; justify-content:space-between; font-weight:bold; font-size:14px;">
                     <span>${a.title}</span>
-                    <span style="font-size:12px; color:var(--btn);">${a.ok ? '✅ Получено' : a.prog}</span>
+                    <span style="font-size:12px; color:var(--btn);">${a.ok ? '🖼️ Открыть' : a.prog}</span>
                 </div>
                 <p style="margin:3px 0 0; font-size:12px; color:var(--hint);">${a.desc}</p>
             </div>
         </div>
+    `).join('');
+    window.currentAchList = list;
+}
+
+function openAch(idx) {
+    const item = window.currentAchList[idx];
+    if (!item || !item.ok) return;
+    document.getElementById('ach-modal-title').innerText = item.icon + ' ' + item.title;
+    document.getElementById('ach-modal-img').src = item.img;
+    document.getElementById('ach-modal-desc').innerText = item.desc;
+    document.getElementById('ach-modal').style.display = 'flex';
+}
+
     `).join('');
 }
 
