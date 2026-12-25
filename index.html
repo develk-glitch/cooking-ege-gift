@@ -76,11 +76,14 @@
         <div style="display:flex; justify-content:space-between; font-size:14px;">
             <b>Цель на сегодня:</b><span><span id="done-cnt">0</span> / <span id="lim-cnt">3</span></span>
         </div>
-        <div class="p-bar"><div id="p-fill" class="p-fill" style="width:0%"></div></div>
+               <div class="p-bar"><div id="p-fill" class="p-fill" style="width:0%"></div></div>
     </div>
+    <button onclick="openGame()" style="background: linear-gradient(135deg, #ff7043, #ff5722); margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; padding: 14px 16px;">
+        <span>🎮 Блиц 30–36: Секретный ингредиент</span>
+        <span style="background: rgba(0,0,0,0.2); padding: 3px 8px; border-radius: 8px; font-size: 13px;">🏆 <b id="game-best">0</b></span>
+    </button>
     <div id="today-box"></div>
 </div>
-
 <div id="sec-fav" class="sec">
     <div id="fav-box"></div>
 </div>
