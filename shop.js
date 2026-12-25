@@ -110,6 +110,44 @@ function openAch(idx) {
     document.getElementById('ach-modal-desc').innerText = item.desc;
     document.getElementById('ach-modal').style.display = 'flex';
 }
+function exportSave() {
+    const data = {};
+    for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith('ege_')) {
+            data[k] = localStorage.getItem(k);
+        }
+    }
+    const code = btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(() => {
+            alert("✅ Код сохранения скопирован в буфер обмена! Отправь его себе в «Избранное» в Telegram.");
+        }).catch(() => {
+            prompt("Скопируй этот код вручную и сохрани в надёжном месте:", code);
+        });
+    } else {
+        prompt("Скопируй этот код вручную и сохрани в надёжном месте:", code);
+    }
+}
+
+function importSave() {
+    const code = prompt("Вставь сюда ранее скопированный код сохранения:");
+    if (!code) return;
+    try {
+        const jsonStr = decodeURIComponent(escape(atob(code.trim())));
+        const data = JSON.parse(jsonStr);
+        if (typeof data !== 'object' || !data) throw new Error();
+        
+        // Очищаем старые данные приложения и записываем сохранённые
+        Object.keys(localStorage).forEach(k => { if (k.startsWith('ege_')) localStorage.removeItem(k); });
+        Object.keys(data).forEach(k => localStorage.setItem(k, data[k]));
+        
+        alert("🎉 Прогресс успешно восстановлен! Страница сейчас обновится.");
+        location.reload();
+    } catch (e) {
+        alert("❌ Неверный или повреждённый код сохранения. Проверь, что он скопирован целиком.");
+    }
+}
 
 applyStyle(); checkBirthday(); updateUI(); drawToday(); drawFavs(); drawShop(); drawAchievements();
 
