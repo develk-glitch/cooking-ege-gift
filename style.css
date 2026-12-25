@@ -161,4 +161,10 @@ body.theme-bday {
 body.theme-bday .card, body.theme-bday .chef-box {
     border: 1px solid rgba(233, 30, 99, 0.3);
 }
+/* === МИНИ-ИГРА 30-36 === */
+.game-stats { display: flex; justify-content: space-between; font-weight: bold; font-size: 15px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid rgba(128,128,128,0.2); }
+.game-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.game-btn { background: rgba(128,128,128,0.12); color: var(--text) !important; font-weight: 600; margin-top: 0; padding: 14px 8px; font-size: 15px; }
+.game-btn.ok { background: #66bb6a !important; color: #fff !important; }
+.game-btn.bad { background: #ef5350 !important; color: #fff !important; }
 
