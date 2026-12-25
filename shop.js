@@ -76,12 +76,13 @@ function setTheme(t) { curTheme = t; localStorage.setItem('ege_theme', t); apply
 function setFont(f) { curFont = f; localStorage.setItem('ege_font', f); applyStyle(); }
 function drawAchievements() {
     const totalSolved = solvedIds.length;
-    const list = [
-        { icon: "🔥", title: "Неделя на кухне", desc: "Поддерживать ударный режим 7 дней подряд", ok: streak >= 7, prog: `${Math.min(streak, 7)}/7 дн.`, img: "ach1.png" },
-        { icon: "📚", title: "Знаток рецептов ЕГЭ", desc: "Решить 15 разных заданий", ok: totalSolved >= 15, prog: `${Math.min(totalSolved, 15)}/15`, img: "ach2.png" },
-        { icon: "⭐", title: "Звёздный су-шеф", desc: "Накопить 20 звёзд на балансе", ok: stars >= 20, prog: `${Math.min(stars, 20)}/20 ⭐`, img: "ach3.png" },
-        { icon: "👑", title: "Легенда Мишлен", desc: "Открыть золотую тему оформления", ok: hasGold, prog: hasGold ? "Открыто" : "Закрыто", img: "ach4.png" }
+        const list = [
+        { icon: "🔥", title: "Неделя на кухне", desc: "Поддерживать ударный режим 7 дней подряд", ok: streak >= 7, prog: `${Math.min(streak, 7)}/7 дн.`, img: "f6cf0e20-f98e-490d-be0b-83be707a5cc6.jpg" },
+        { icon: "📚", title: "Знаток рецептов ЕГЭ", desc: "Решить 15 разных заданий", ok: totalSolved >= 15, prog: `${Math.min(totalSolved, 15)}/15`, img: "3e4ad7d3-10bc-47d7-b9f4-69aa133a6345.jpg" },
+        { icon: "⭐", title: "Звёздный су-шеф", desc: "Накопить 20 звёзд на балансе", ok: stars >= 20, prog: `${Math.min(stars, 20)}/20 ⭐`, img: "d3538cbf-51cb-43df-ad18-7fffda5d79ca.jpg" },
+        { icon: "👑", title: "Легенда Мишлен", desc: "Открыть золотую тему оформления", ok: hasGold, prog: hasGold ? "Открыто" : "Закрыто", img: "fa2bb23c-5532-4204-b93a-8bfc44f815ef.jpg" }
     ];
+
 
     const box = document.getElementById('ach-box');
     if (!box) return;
