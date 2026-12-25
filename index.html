@@ -61,7 +61,15 @@
         <div class="badge">⭐ <span id="stars-cnt">0</span></div>
     </div>
 </div>
-
+<!-- ОКНО КАРТИНКИ ЗА ДОСТИЖЕНИЕ -->
+<div id="ach-modal" class="welcome-modal">
+    <div class="welcome-card" style="text-align:center; width:100%;">
+        <h3 id="ach-modal-title" style="margin:0 0 10px;">🏆 Награда</h3>
+        <img id="ach-modal-img" src="" alt="Награда" style="width:100%; max-height:280px; object-fit:cover; border-radius:14px; margin-bottom:10px; box-shadow:0 4px 12px rgba(0,0,0,0.15);">
+        <p id="ach-modal-desc" style="font-size:14px; color:var(--hint); margin:0 0 12px;"></p>
+        <button onclick="document.getElementById('ach-modal').style.display='none'">Закрыть</button>
+    </div>
+</div>
 <div class="chef-box">
     <div class="chef-ava" id="chef-ava" onclick="tapChef()" style="cursor:pointer; user-select:none;">👨‍🍳</div>
     <div>
