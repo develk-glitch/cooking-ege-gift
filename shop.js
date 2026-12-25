@@ -1,14 +1,15 @@
-// === НАСТРОЙКА ЦЕН МАГАЗИНА (МЕНЯЙТЕ ЦИФРЫ ЗДЕСЬ) ===
+// === НАСТРОЙКА ЦЕН МАГАЗИНА ===
 const PRICES = {
     freeze: 10,   // Цена заморозки стрика
     extra: 6,     // Цена доп. сета (+3 задания)
-    gold: 50      // Цена темы "Золотой Мишлен"
+    gold: 25      // Цена темы "Золотой Мишлен"
 };
 
 let extraBought = localStorage.getItem('ege_extra_' + todayStr) === '1';
 
 function drawShop() {
     const box = document.getElementById('shop-box');
+    if (!box) return;
     box.innerHTML = `
         <div class="shop-item">
             <div class="shop-top"><span>❄️ Заморозка стрика</span><span>${PRICES.freeze} ⭐</span></div>
@@ -60,13 +61,13 @@ function buyGold() {
     localStorage.setItem('ege_stars', stars); localStorage.setItem('ege_has_gold', '1');
     setTheme('theme-gold');
     chefSay("👑", "Magnifique! Теперь наша кухня сияет золотом Мишлен!");
-    updateUI(); drawShop();
+    updateUI(); drawShop(); drawAchievements();
 }
 
 let chefTaps = 0;
 function tapChef() { if (++chefTaps >= 5) { chefTaps = 0; if (prompt("Введите код разработчика:") === DEV_PIN) document.getElementById('dev-panel').style.display = 'block'; } }
 function devNextDay() { localStorage.setItem('ege_day_offset', dayOffset + 1); location.reload(); }
-function devAddStar() { stars++; localStorage.setItem('ege_stars', stars); updateUI(); drawShop(); }
+function devAddStar() { stars++; localStorage.setItem('ege_stars', stars); updateUI(); drawShop(); drawAchievements(); }
 function devReset() { if (confirm("Точно очистить весь прогресс?")) { localStorage.clear(); location.reload(); } }
 
 let curTheme = localStorage.getItem('ege_theme') || '';
@@ -74,6 +75,7 @@ let curFont = localStorage.getItem('ege_font') || '';
 function applyStyle() { document.body.className = [curTheme, curFont].filter(Boolean).join(' '); }
 function setTheme(t) { curTheme = t; localStorage.setItem('ege_theme', t); applyStyle(); }
 function setFont(f) { curFont = f; localStorage.setItem('ege_font', f); applyStyle(); }
+
 function drawAchievements() {
     const totalSolved = solvedIds.length;
     const list = [
