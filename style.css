@@ -184,4 +184,14 @@ body.theme-bday .card, body.theme-bday .chef-box {
 .game-btn { background: rgba(128,128,128,0.12); color: var(--text) !important; font-weight: 600; margin-top: 0; padding: 14px 8px; font-size: 15px; }
 .game-btn.ok { background: #66bb6a !important; color: #fff !important; }
 .game-btn.bad { background: #ef5350 !important; color: #fff !important; }
+/* === ЧИТАЕМАЯ ПЛАШКА ДЛЯ ПОДПИСИ ПРО ИИ === */
+.ai-footer {
+    background: var(--card);
+    color: var(--hint);
+    padding: 8px 12px;
+    border-radius: 12px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
 
