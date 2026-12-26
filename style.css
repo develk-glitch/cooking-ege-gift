@@ -31,26 +31,22 @@ input { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #ccc;
 /* === ТЁПЛАЯ ТЕМА С КОРГИ === */
 body.theme-warm {
     --bg: #fdf6e3;
-    --card: rgba(255, 253, 248, 0.94);
+    --card: rgba(255, 253, 248, 0.93);
     --text: #433422;
     --hint: #8c7b65;
     --btn: #e67e22;
-    background-color: #fdf6e3;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='110' height='110' viewBox='0 0 110 110'%3E%3Cg fill='%23e67e22' fill-opacity='0.14'%3E%3Cpath d='M25 32 L18 14 L34 24 Q42 21 50 24 L66 14 L59 32 Q65 40 62 50 Q57 60 42 60 Q27 60 22 50 Q19 40 25 32 Z'/%3E%3Ccircle cx='35' cy='40' r='2.5' fill='%23433422' fill-opacity='0.28'/%3E%3Ccircle cx='49' cy='40' r='2.5' fill='%23433422' fill-opacity='0.28'/%3E%3Cellipse cx='42' cy='47' rx='4' ry='3' fill='%23433422' fill-opacity='0.28'/%3E%3Cpath d='M78 76 C75 72 69 73 69 78 C69 83 78 89 78 89 C78 89 87 83 87 78 C87 73 81 72 78 76 Z'/%3E%3C/g%3E%3C/svg%3E");
-    background-repeat: repeat;
+    background: #fdf6e3 url('corgi.jpg') center / cover no-repeat fixed;
 }
 
 body.theme-dark { --bg: #18191a; --card: #242526; --text: #e4e6eb; --hint: #b0b3b8; --btn: #ff7043; }
 /* === МЯТНАЯ ТЕМА С ПАНДАМИ === */
 body.theme-mint {
     --bg: #e8f5e9;
-    --card: rgba(255, 255, 255, 0.94);
+    --card: rgba(255, 255, 255, 0.93);
     --text: #1b5e20;
     --hint: #558b2f;
     --btn: #2e7d32;
-    background-color: #e8f5e9;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='110' height='110' viewBox='0 0 110 110'%3E%3Cg fill='%231b5e20' fill-opacity='0.13'%3E%3Ccircle cx='26' cy='25' r='7'/%3E%3Ccircle cx='56' cy='25' r='7'/%3E%3Cellipse cx='41' cy='42' rx='21' ry='18' fill='%23ffffff' fill-opacity='0.65' stroke='%231b5e20' stroke-opacity='0.2' stroke-width='2'/%3E%3Cellipse cx='33' cy='40' rx='5' ry='6' transform='rotate(-15 33 40)'/%3E%3Cellipse cx='49' cy='40' rx='5' ry='6' transform='rotate(15 49 40)'/%3E%3Ccircle cx='34' cy='39' r='1.8' fill='%23ffffff'/%3E%3Ccircle cx='48' cy='39' r='1.8' fill='%23ffffff'/%3E%3Cellipse cx='41' cy='48' rx='3.5' ry='2.5'/%3E%3Cpath d='M82 72 L86 92 M80 78 L74 74 M85 84 L92 80' stroke='%232e7d32' stroke-opacity='0.2' stroke-width='2.5' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E");
-    background-repeat: repeat;
+    background: #e8f5e9 url('panda.jpg') center / cover no-repeat fixed;
 }
 
 body.font-serif { font-family: Georgia, 'Times New Roman', serif; }
