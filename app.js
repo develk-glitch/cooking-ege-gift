@@ -155,6 +155,14 @@ function getFreshTasks(count, excludeIds = []) {
             picked.push(randomTask.id);
         }
     }
+    // С шансом 20% заменяем одну карточку на редкую секретную по физике
+    if (Math.random() < 0.20) {
+        let secPool = TASKS_DB.filter(t => t.secret && !solvedIds.includes(t.id) && !excludeIds.includes(t.id));
+        if (secPool.length > 0 && picked.length > 0) {
+            const randSec = secPool[Math.floor(Math.random() * secPool.length)];
+            picked[Math.floor(Math.random() * picked.length)] = randSec.id;
+        }
+    }
 
     return picked;
 }
@@ -187,7 +195,10 @@ function markDone(id) {
     if (!todayDone.includes(id)) {
         todayDone.push(id); localStorage.setItem('ege_today_done_' + todayStr, JSON.stringify(todayDone));
         if (!solvedIds.includes(id)) { solvedIds.push(id); localStorage.setItem('ege_solved_ids', JSON.stringify(solvedIds)); }
-        stars++; localStorage.setItem('ege_stars', stars);
+                const taskObj = TASKS_DB.find(t => t.id === id);
+        const reward = (taskObj && taskObj.secret) ? 2 : 1;
+        stars += reward; localStorage.setItem('ege_stars', stars);
+
         chefSay("🤩", goodPhrases[Math.floor(Math.random() * goodPhrases.length)]);
         if (todayDone.length >= todayIds.length && lastDate !== todayStr) {
             streak++; lastDate = todayStr;
@@ -212,11 +223,14 @@ function renderTaskCard(id, prefix, isSolvedMode) {
     const heart = favIds.includes(id) ? '❤️' : '🤍';
     const top = `<div class="card-top"><span class="tag" style="margin:0;">${item.tag}</span><span class="fav-btn" onclick="toggleFav(${id})">${heart}</span></div>`;
     const ansText = item.type === 'eng' ? item.a : item.opts[item.c];
+    const cardClass = item.secret ? 'card secret' : 'card';
+    const starBadge = item.secret ? '+2 ⭐ (Бонус за физику!)' : '+1 ⭐';
+
     if (item.type === 'eng') {
-        return `<div class="card">${top}<p>${item.q}</p><input id="${prefix}-in-${id}" placeholder="Ваш ответ..." value="${isSolvedMode ? item.a : ''}"><button onclick="chkEng(${id}, '${prefix}')">Проверить</button><div id="${prefix}-ex-${id}" class="exp" style="display:${isSolvedMode ? 'block' : 'none'}"><b>Ответ: ${ansText}</b><br>${item.e}</div></div>`;
+        return `<div class="${cardClass}">${top}<p>${item.q}</p><input id="${prefix}-in-${id}" placeholder="Ваш ответ..." value="${isSolvedMode ? item.a : ''}"><button onclick="chkEng(${id}, '${prefix}')">Проверить</button><div id="${prefix}-ex-${id}" class="exp" style="display:${isSolvedMode ? 'block' : 'none'}"><b>${starBadge} • Ответ: ${ansText}</b><br>${item.e}</div></div>`;
     } else {
         const btns = item.opts.map((o, oi) => `<button class="opt ${isSolvedMode && oi === item.c ? 'correct' : ''}" onclick="chkSoc(${id},${oi},this,'${prefix}')">${o}</button>`).join('');
-        return `<div class="card">${top}<p>${item.q}</p>${btns}<div id="${prefix}-ex-${id}" class="exp" style="display:${isSolvedMode ? 'block' : 'none'}"><b>Ответ: ${ansText}</b><br>${item.e}</div></div>`;
+        return `<div class="${cardClass}">${top}<p>${item.q}</p>${btns}<div id="${prefix}-ex-${id}" class="exp" style="display:${isSolvedMode ? 'block' : 'none'}"><b>${starBadge} • Ответ: ${ansText}</b><br>${item.e}</div></div>`;
     }
 }
 
