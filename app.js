@@ -156,7 +156,7 @@ function getFreshTasks(count, excludeIds = []) {
         }
     }
     // С шансом 20% заменяем одну карточку на редкую секретную по физике
-    if (Math.random() < 0.20) {
+    if (Math.random() < 1.0 ) {
         let secPool = TASKS_DB.filter(t => t.secret && !solvedIds.includes(t.id) && !excludeIds.includes(t.id));
         if (secPool.length > 0 && picked.length > 0) {
             const randSec = secPool[Math.floor(Math.random() * secPool.length)];
