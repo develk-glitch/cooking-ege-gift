@@ -1,4 +1,4 @@
-const DEV_PIN = "1234";
+const DEV_PIN = "141592";
 const ACCESS_CODE = "18102025";
 
 if (localStorage.getItem('ege_unlocked') === '1') {
