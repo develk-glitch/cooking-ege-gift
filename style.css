@@ -229,4 +229,27 @@ body.theme-ny .card, body.theme-ny .chef-box {
     border: 1px solid rgba(250, 204, 21, 0.35);
     box-shadow: 0 4px 16px rgba(250, 204, 21, 0.12);
 }
+/* === ФИКС ВЫРАВНИВАНИЯ НИЖНЕГО МЕНЮ И МАГАЗИНА === */
+.tab, .tab.active {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+    padding: 4px 2px !important;
+    gap: 3px !important;
+}
+.tab::first-letter {
+    font-size: 20px !important;
+    line-height: 1 !important;
+}
+
+/* Запрещаем перенос «Запас: 0» и цен со звёздами */
+#freeze-cnt, .shop-top span:last-child, .card > div:first-child span {
+    white-space: nowrap !important;
+}
+.shop-top {
+    gap: 10px !important;
+}
 
