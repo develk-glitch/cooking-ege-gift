@@ -303,6 +303,12 @@ function checkBirthday() {
     if (userName) {
         chefSay("👨‍🍳", `Welcome, ${userName}! Надень фартук — сегодня готовим идеальные баллы!`);
     }
+    if (todayStr.slice(5) === '01-01') {
+        document.body.className = 'theme-ny ' + (curFont || '');
+        const greetName = userName ? `, ${userName}` : '';
+        chefSay("🎄", `С Новым годом${greetName}! Пусть этот год принесёт лёгкие КИМы и заветные 100 баллов!`);
+        if (typeof fireConfetti === 'function') fireConfetti();
+    }
     if (userBday && userBday.slice(5) === todayStr.slice(5)) {
         document.body.className = 'theme-bday ' + (curFont || '');
         const greetName = userName ? `, ${userName}` : '';
@@ -318,6 +324,7 @@ function checkBirthday() {
         }
     }
 }
+
 
 
 
