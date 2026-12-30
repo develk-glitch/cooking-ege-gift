@@ -215,7 +215,7 @@ body.theme-bday .card, body.theme-bday .chef-box {
 .card.secret .opt.correct { background: #22c55e !important; color: #fff !important; }
 .card.secret .opt.wrong { background: #ef4444 !important; color: #fff !important; }
 .card.secret .exp { background: rgba(168, 85, 247, 0.2) !important; color: #e9d5ff !important; border-left: 3px solid #c084fc; }
-/* === НОВОГОДНЯЯ ТЕМА И ГИРЛЯНДА (1 ЯНВАРЯ) === */
+/* === НОВОГОДНЯЯ ТЕМА (1 ЯНВАРЯ — БЕЗ ГИРЛЯНДЫ) === */
 body.theme-ny {
     --bg: #0f2922;
     --card: rgba(22, 54, 45, 0.95);
@@ -223,26 +223,10 @@ body.theme-ny {
     --hint: #a7f3d0;
     --btn: #e11d48;
     --btn-text: #ffffff;
-    background: radial-gradient(circle at top, #183d33 0%, #091a15 100%) fixed;
+    background: radial-gradient(circle at top, #1b4338 0%, #091a15 100%) fixed;
 }
 body.theme-ny .card, body.theme-ny .chef-box {
     border: 1px solid rgba(250, 204, 21, 0.35);
-}
-body.theme-ny::before {
-    content: "🔴 🟡 🟢 🔵 🔴 🟡 🟢 🔵 🔴 🟡 🟢 🔵";
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    text-align: center;
-    font-size: 16px;
-    letter-spacing: 6px;
-    padding: 4px 0;
-    background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, transparent 100%);
-    pointer-events: none;
-    z-index: 95;
-    animation: garlandBlink 1.4s infinite alternate;
-}
-@keyframes garlandBlink {
-    0% { opacity: 0.65; filter: brightness(0.9); }
-    100% { opacity: 1; filter: brightness(1.35); }
+    box-shadow: 0 4px 16px rgba(250, 204, 21, 0.12);
 }
 
