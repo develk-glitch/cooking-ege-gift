@@ -1,5 +1,5 @@
 const DEV_PIN = "1234";
-const ACCESS_CODE = "15092022"; // <-- ВПИШИТЕ СЮДА ВАШ СЕКРЕТНЫЙ КОД
+const ACCESS_CODE = "18102025"; // <-- ВПИШИТЕ СЮДА ВАШ СЕКРЕТНЫЙ КОД
 
 if (localStorage.getItem('ege_unlocked') === '1') {
     document.getElementById('lock-screen').style.display = 'none';
